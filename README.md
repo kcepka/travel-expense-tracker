@@ -29,16 +29,16 @@ g++ -std=c++17 -O2 -o tracker travel_expense_tracker.cpp
 ./tracker
 ```
 
-### Windows (MinGW / MSYS2)
+### Windows (Потрібні встановлені MinGW АБО MSYS2) 
 
 ```powershell
 git clone https://github.com/<ваш-нікнейм>/travel-expense-tracker.git
 cd travel-expense-tracker
-g++ -std=c++17 -O2 -o tracker.exe travel_expense_tracker.cpp
+g++ -std=c++17 -o tracker.exe travel_expense_tracker.cpp
 tracker.exe
 ```
 
-> Якщо кирилиця у консолі Windows відображається некоректно, відкрийте `travel_expense_tracker.cpp` і розкоментуйте рядок `setlocale(LC_ALL, "Ukrainian");` у функції `main()`, після чого перекомпілюйте.
+> Якщо кирилиця у консолі Windows відображається некоректно, оберіть в Git Bash шрифт Consolas, якщо і після цього виникають проблеми з відображенням відкрийте `travel_expense_tracker.cpp` і розкоментуйте рядок `setlocale(LC_ALL, "Ukrainian");` у функції `main()`, після чого перекомпілюйте.
 
 ### Windows (WSL)
 
