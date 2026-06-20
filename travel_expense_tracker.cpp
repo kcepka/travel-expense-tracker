@@ -23,6 +23,10 @@
 #include <iomanip>
 #include <cctype>
 
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 using namespace std;
 
 // -------------------------------------------------------------------------
@@ -378,8 +382,12 @@ void printMenu() {
 }
 
 int main() {
-    // Якщо на Windows кирилиця відображається некоректно, розкоментуйте рядок нижче:
-    // setlocale(LC_ALL, "Ukrainian");
+#ifdef _WIN32
+    // Примусово вмикаємо UTF-8 для консолі Windows, щоб кирилиця
+    // відображалася коректно незалежно від системних налаштувань кодової сторінки.
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+#endif
 
     string filename = DEFAULT_FILENAME;
     vector<Expense> expenses;
